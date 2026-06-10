@@ -20,10 +20,10 @@ func isFzfAvailable() bool {
 
 // selectWithFzf pipes projects to fzf and returns the selected project
 func selectWithFzf(projects []Project) (*Project, error) {
-	// Prepare input data (tab-separated: Name<TAB>ProjectID)
+	// Prepare input data: display column (name + id) tab-separated from id for parsing
 	var input strings.Builder
 	for _, p := range projects {
-		fmt.Fprintf(&input, "%s\t%s\n", p.Name, p.ProjectID)
+		fmt.Fprintf(&input, "%-40s  %-30s\t%s\n", p.Name, p.ProjectID, p.ProjectID)
 	}
 
 	// Create fzf command with options
@@ -32,7 +32,7 @@ func selectWithFzf(projects []Project) (*Project, error) {
 		"--reverse",
 		"--header=Select Google Cloud Project",
 		"--delimiter=\t",
-		"--with-nth=1", // Only search on name column
+		"--with-nth=1", // Display column contains both name and project ID
 	)
 
 	// Pipe project data to fzf

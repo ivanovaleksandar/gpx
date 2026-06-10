@@ -35,5 +35,6 @@ func main() {
 	// Output shell commands to set environment variables
 	fmt.Printf("export GOOGLE_CLOUD_PROJECT=\"%s\"\n", selected.ProjectID)
 	fmt.Printf("export CLOUDSDK_CORE_PROJECT=\"%s\"\n", selected.ProjectID)
+	fmt.Printf("export GCLOUD_PROJECT=\"%s\"\n", selected.ProjectID)
 	fmt.Fprintf(os.Stderr, "✓ Switched to project: %s (%s)\n", selected.Name, selected.ProjectID)
 }
